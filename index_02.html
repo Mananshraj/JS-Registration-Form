@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Registration Portal</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --error: #ef4444;
+            --success: #10b981;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-card h2 {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            color: var(--text-main);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"], input[type="email"], input[type="number"], 
+        input[type="date"], input[type="file"], select {
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .slider-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        input[type="range"] {
+            flex-grow: 1;
+        }
+
+        .score-display {
+            font-weight: bold;
+            color: var(--primary);
+            min-width: 30px;
+        }
+
+        .calc-box {
+            background: #eff6ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .total-row {
+            font-weight: bold;
+            font-size: 1.25rem;
+            border-top: 2px solid #bfdbfe;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+            color: var(--primary);
+        }
+
+        .password-meter {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-hover);
+        }
+
+        .error-msg {
+            color: var(--error);
+            font-size: 0.8rem;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Smart Student Registration Portal</h1>
+    
+    <form id="registrationForm">
+        
+        <div class="section-card">
+            <h2>1. Personal Information</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" pattern="[A-Za-z\s]+" title="Only alphabets allowed" required>
+                </div>
+                <div class="form-group">
+                    <label>Father's Name</label>
+                    <input type="text" pattern="[A-Za-z\s]+" required>
+                </div>
+                <div class="form-group">
+                    <label>Mother's Name</label>
+                    <input type="text" pattern="[A-Za-z\s]+" required>
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" id="dob" required>
+                </div>
+                <div class="form-group">
+                    <label>Age (Auto-calculated)</label>
+                    <input type="number" id="age" readonly style="background: var(--bg);">
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="Male" required> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                        <label><input type="radio" name="gender" value="Other"> Other</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Blood Group</label>
+                    <select required>
+                        <option value="">Select</option>
+                        <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                        <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Profile Photo (JPG/PNG)</label>
+                    <input type="file" id="photo" accept=".jpg, .jpeg, .png" required>
+                    <span id="photoError" class="error-msg">Invalid file type</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>2. Contact Information</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="text" pattern="\d{10}" title="10 digit mobile number" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label>Address</label>
+                    <input type="text" placeholder="Line 1" required style="margin-bottom: 0.5rem;">
+                    <input type="text" placeholder="Line 2">
+                </div>
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>PIN Code</label>
+                    <input type="text" pattern="\d{6}" title="6 digit PIN code" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>3. Academic Performance Calculator</h2>
+            <p style="margin-bottom: 1rem; color: var(--text-muted);">Enter marks out of 100 for 5 subjects</p>
+            <div class="grid-3">
+                <div class="form-group"><label>Sub 1</label><input type="number" class="subject-mark" min="0" max="100" value="0"></div>
+                <div class="form-group"><label>Sub 2</label><input type="number" class="subject-mark" min="0" max="100" value="0"></div>
+                <div class="form-group"><label>Sub 3</label><input type="number" class="subject-mark" min="0" max="100" value="0"></div>
+                <div class="form-group"><label>Sub 4</label><input type="number" class="subject-mark" min="0" max="100" value="0"></div>
+                <div class="form-group"><label>Sub 5</label><input type="number" class="subject-mark" min="0" max="100" value="0"></div>
+            </div>
+            <div class="calc-box" style="margin-top: 1.5rem;">
+                <div class="calc-row"><span>Total Marks:</span> <span id="acadTotal">0 / 500</span></div>
+                <div class="calc-row"><span>Percentage:</span> <span id="acadPercent">0%</span></div>
+                <div class="total-row"><span>Grade:</span> <span id="acadGrade">-</span></div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>4. Course Selection & Fee Calculator</h2>
+            <div class="checkbox-group" id="courseGroup">
+                <label class="checkbox-item"><input type="checkbox" class="course-cb" value="5000"> Python (₹5k)</label>
+                <label class="checkbox-item"><input type="checkbox" class="course-cb" value="8000"> Data Science (₹8k)</label>
+                <label class="checkbox-item"><input type="checkbox" class="course-cb" value="10000"> AI/ML (₹10k)</label>
+                <label class="checkbox-item"><input type="checkbox" class="course-cb" value="7000"> Full Stack (₹7k)</label>
+                <label class="checkbox-item"><input type="checkbox" class="course-cb" value="9000"> Cyber Security (₹9k)</label>
+            </div>
+            
+            <div class="calc-box" style="margin-top: 1.5rem;">
+                <div class="calc-row"><span>Course Fees:</span> <span id="feeSubtotal">₹0</span></div>
+                <div class="calc-row"><span>GST (18%):</span> <span id="feeGst">₹0</span></div>
+                <div class="calc-row" style="color: var(--success);"><span>Discount (10% > ₹15k):</span> <span id="feeDiscount">-₹0</span></div>
+                <div class="total-row"><span>Final Payable:</span> <span id="feeTotal">₹0</span></div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>5. Skills Assessment (1-10)</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Programming</label>
+                    <div class="slider-group">
+                        <input type="range" min="1" max="10" value="5" class="skill-slider">
+                        <span class="score-display">5</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Communication</label>
+                    <div class="slider-group">
+                        <input type="range" min="1" max="10" value="5" class="skill-slider">
+                        <span class="score-display">5</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Problem Solving</label>
+                    <div class="slider-group">
+                        <input type="range" min="1" max="10" value="5" class="skill-slider">
+                        <span class="score-display">5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>6. Security</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="pwd" required>
+                    <div class="password-meter"><div class="meter-fill" id="pwdMeter"></div></div>
+                    <span id="pwdText" style="font-size: 0.8rem; margin-top: 0.2rem;">Strength: None</span>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPwd" required>
+                    <span id="matchError" class="error-msg">Passwords do not match</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label style="display: flex; gap: 0.5rem; align-items: center; cursor: pointer;">
+                <input type="checkbox" required> I agree to the Terms and Conditions
+            </label>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Registration</button>
+    </form>
+</div>
+
+<script>
+    // --- 1. Auto Age Calculation ---
+    document.getElementById('dob').addEventListener('change', function() {
+        const dob = new Date(this.value);
+        const today = new Date();
+        let age = today.getFullYear() - dob.getFullYear();
+        const m = today.getMonth() - dob.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) { age--; }
+        document.getElementById('age').value = age > 0 ? age : 0;
+    });
+
+    // --- 2. Dynamic Sliders ---
+    document.querySelectorAll('.skill-slider').forEach(slider => {
+        slider.addEventListener('input', function() {
+            this.nextElementSibling.innerText = this.value;
+        });
+    });
+
+    // --- 3. Academic Grade Calculator ---
+    const subjectInputs = document.querySelectorAll('.subject-mark');
+    subjectInputs.forEach(input => {
+        input.addEventListener('input', calculateGrades);
+    });
+
+    function calculateGrades() {
+        let total = 0;
+        subjectInputs.forEach(input => {
+            total += Number(input.value) || 0;
+        });
+        
+        const percent = total / 5;
+        let grade = 'D';
+        if (percent >= 90) grade = 'A+';
+        else if (percent >= 80) grade = 'A';
+        else if (percent >= 70) grade = 'B';
+        else if (percent >= 60) grade = 'C';
+
+        document.getElementById('acadTotal').innerText = `${total} / 500`;
+        document.getElementById('acadPercent').innerText = `${percent.toFixed(1)}%`;
+        document.getElementById('acadGrade').innerText = grade;
+    }
+
+    // --- 4. Fee Calculator ---
+    const courseCbs = document.querySelectorAll('.course-cb');
+    courseCbs.forEach(cb => {
+        cb.addEventListener('change', calculateFees);
+    });
+
+    function calculateFees() {
+        let subtotal = 0;
+        courseCbs.forEach(cb => {
+            if (cb.checked) subtotal += Number(cb.value);
+        });
+
+        const gst = subtotal * 0.18;
+        let discount = 0;
+        
+        if (subtotal > 15000) {
+            discount = subtotal * 0.10;
+        }
+
+        const total = (subtotal + gst) - discount;
+
+        document.getElementById('feeSubtotal').innerText = `₹${subtotal}`;
+        document.getElementById('feeGst').innerText = `₹${gst.toFixed(2)}`;
+        document.getElementById('feeDiscount').innerText = `-₹${discount.toFixed(2)}`;
+        document.getElementById('feeTotal').innerText = `₹${total.toFixed(2)}`;
+    }
+
+    // --- 5. Password Strength Meter ---
+    const pwdInput = document.getElementById('pwd');
+    const meter = document.getElementById('pwdMeter');
+    const pwdText = document.getElementById('pwdText');
+
+    pwdInput.addEventListener('input', function() {
+        const val = this.value;
+        let score = 0;
+        
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+        if (/\d/.test(val)) score++;
+        if (/[!@#$%^&*]/.test(val)) score++;
+
+        meter.style.width = (score * 25) + '%';
+        
+        if (score <= 1) {
+            meter.style.background = 'var(--error)';
+            pwdText.innerText = 'Strength: Weak';
+        } else if (score === 2 || score === 3) {
+            meter.style.background = '#f59e0b'; // orange
+            pwdText.innerText = 'Strength: Medium';
+        } else if (score === 4) {
+            meter.style.background = 'var(--success)';
+            pwdText.innerText = 'Strength: Strong';
+        } else {
+            meter.style.width = '0%';
+            pwdText.innerText = 'Strength: None';
+        }
+    });
+
+    // --- 6. Form Submission & Exception Handling ---
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Stop page reload
+
+        // Exception Handling using Try/Catch block
+        try {
+            // Photo validation
+            const photoInput = document.getElementById('photo');
+            const file = photoInput.files[0];
+            if (file) {
+                const ext = file.name.split('.').pop().toLowerCase();
+                if (!['jpg', 'jpeg', 'png'].includes(ext)) {
+                    document.getElementById('photoError').style.display = 'block';
+                    throw new Error("Invalid file format uploaded.");
+                } else {
+                    document.getElementById('photoError').style.display = 'none';
+                }
+            }
+
+            // Password Match
+            const pwd = document.getElementById('pwd').value;
+            const conf = document.getElementById('confirmPwd').value;
+            if (pwd !== conf) {
+                document.getElementById('matchError').style.display = 'block';
+                throw new Error("Passwords do not match.");
+            } else {
+                document.getElementById('matchError').style.display = 'none';
+            }
+
+            // If everything passes
+            const finalFee = document.getElementById('feeTotal').innerText;
+            alert(`Registration Successful!\nTotal Amount Payable: ${finalFee}`);
+            this.reset();
+            
+            // Reset calculators manually after form reset
+            calculateGrades();
+            calculateFees();
+            meter.style.width = '0%';
+            pwdText.innerText = 'Strength: None';
+
+        } catch (error) {
+            // Exception caught
+            console.error(error.message);
+            alert("Form submission failed: " + error.message);
+        }
+    });
+</script>
+</body>
+</html>
